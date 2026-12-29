@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Takeover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Dancing+Script:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<section class="hero wrap">
+  <h1>Happy <br>Birthday</h1>
+  <div><div class="name" id="name">AMMU</div><p class="hint">Scroll to open your surprise ↓</p></div>
+</section>
+<div class="band" aria-hidden="true"><div data-speed="-.35"></div></div>
+<section class="msg wrap"><p id="message"></p></section>
+<div class="band alt" aria-hidden="true"><div data-speed=".35"></div></div>
+<section class="track" id="track"><div class="pin"><div class="track-head wrap"><div class="track-title"><h2>Why you're the best</h2><svg class="heart-swirl" viewBox="0 0 480 90" fill="none" aria-hidden="true"><path d="M4 52 C90 36, 185 72, 240 58 C275 49, 278 14, 256 10 C244 8, 240 22, 240 26 C240 22, 236 8, 224 10 C202 14, 205 49, 240 58 C295 72, 390 64, 476 22" stroke="url(#swirlG)" stroke-width="3.2" stroke-linecap="round"/><defs><linearGradient id="swirlG" x1="0" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7a8c2" stop-opacity=".15"/><stop offset=".35" stop-color="#ff9ec0"/><stop offset=".75" stop-color="#f7a8c2"/><stop offset="1" stop-color="#f7a8c2" stop-opacity="0"/></linearGradient></defs></svg></div><p class="track-sub">A thousand reasons to love you, and these moments are just the beginning. <span aria-hidden="true">❤️</span></p></div><div class="row wrap" id="row"></div><div class="track-progress" aria-hidden="true"><span id="trackBar"></span></div></div></section>
+<section class="peony" id="peony">
+  <canvas id="flower" aria-label="A pink teddy bear holding red roses. Swipe it to pull up a letter."></canvas>
+  <h2>For you</h2>
+  <div class="letter" id="letter"><p id="letterText"></p><button id="closeLetter">Close letter</button></div>
+  <label class="pull">Swipe to open your letter<input type="range" id="slide" min="0" max="100" value="0"></label>
+</section>
+<section class="end wrap" id="end">
+  <h2 id="endTitle">Make a wish</h2>
+  <div><div class="actions"><button id="mic">Blow with your mic</button><button id="blow">Or tap to blow</button></div><p class="hint" id="micStatus" role="status"></p><p class="hint" id="sign"></p></div>
+</section>
+
+<section class="secret wrap" id="secret">
+  <div class="love-bg" aria-hidden="true">
+    <span class="love-name">Vidharshana</span>
+    <span class="love-name alt">Vidharshana</span>
+    <span class="love-heart h1">♥</span>
+    <span class="love-heart h2">♡</span>
+    <span class="love-heart h3">♥</span>
+    <span class="love-heart h4">♡</span>
+  </div>
+  <p class="secret-kicker">One last thing…</p>
+  <button type="button" class="envelope" id="secretBtn" aria-haspopup="dialog" aria-controls="secretModal">
+    <span class="env-flap" aria-hidden="true"></span>
+    <span class="env-pocket" aria-hidden="true"></span>
+    <span class="env-seal" aria-hidden="true">♥</span>
+    <span class="env-label" id="secretLabel">Secret Surprise</span>
+  </button>
+  <p class="hint">Tap the love letter to open</p>
+</section>
+
+<section class="song wrap" id="song">
+  <div class="love-bg" aria-hidden="true">
+    <span class="love-name">Vidharshana</span>
+    <span class="love-name alt">Vidharshana</span>
+    <span class="love-heart h1">♥</span>
+    <span class="love-heart h2">♡</span>
+    <span class="love-heart h3">♥</span>
+    <span class="love-heart h4">♡</span>
+  </div>
+  <p class="song-kicker">Special song for you</p>
+  <div class="song-box" id="songBox">
+    <div class="vinyl" aria-hidden="true"><span class="vinyl-hole">♥</span></div>
+    <h3 id="songTitle">Muththa Mazhai</h3>
+    <p class="song-sub" id="songSubtitle">A song that always reminds me of you</p>
+    <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <button type="button" id="songBtn" aria-pressed="false">♪ Play song</button>
+    <audio id="songAudio" loop preload="metadata"></audio>
+  </div>
+  <p class="hint" id="songStatus" role="status">Thanks &amp; Love you to infinity ❤️🤍😘</p>
+</section>
+
+<div class="wish-modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle" hidden>
+  <div class="wish-card">
+    <img id="wishImg" alt="A birthday wish for you">
+    <h3 id="wishTitle"></h3>
+    <p id="wishText"></p>
+    <button type="button" id="closeWish">Close</button>
+  </div>
+</div>
+
+<div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle" hidden>
+  <div class="secret-card">
+    <h3 id="secretModalTitle">Secret Surprise</h3>
+    <p id="secretLetterText"></p>
+    <button type="button" id="closeSecret">Close letter</button>
+  </div>
+</div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<audio id="bgAudio" loop preload="auto"></audio>
+<button type="button" class="bg-toggle" id="bgToggle" aria-label="Toggle background music" aria-pressed="true" title="Background music">♪</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/backdrop.js"></script>
+<script src="js/peony.js"></script>
+</body>
+</html>
